@@ -1,0 +1,490 @@
+/* ====================================================================
+   Smart Agro (স্মার্ট এগ্রো) - Professional Agro Design System
+   Modern Enterprise Agri-Tech & Agronomic Advisory Interface
+   Built with: Deep Forest Moss, Warm Harvest Ochre, High-Contrast Typography
+   ==================================================================== */
+
+:root {
+  --brand-primary: #0b3b2c;
+  --brand-primary-light: #15803d;
+  --brand-primary-dark: #062b20;
+  --brand-accent: #b45309;
+  --brand-accent-light: #d97706;
+  --brand-accent-bg: #fffbeb;
+  --surface-canvas: #f8faf8;
+  --surface-card: #ffffff;
+  --surface-card-subtle: #fbfcfb;
+  --surface-border: #e2e8f0;
+  --surface-border-brand: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Base Body & Layout */
+body {
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* High-Quality Card & Panel Utility */
+.agro-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-card);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.agro-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Backward-compatible class for components expecting glass-panel */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--shadow-card);
+  border-radius: 1rem;
+  transition: all 0.2s ease;
+}
+
+.glass-panel:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-elevated);
+}
+
+.glass-panel-interactive {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--shadow-card);
+  border-radius: 1rem;
+  transition: all 0.2s ease;
+}
+
+.glass-panel-interactive:hover {
+  border-color: #10b981;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Top Header Bar */
+.glass-header {
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* Form Select Styling - Clean, High-Contrast */
+select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+select:focus {
+  border-color: #15803d !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.15) !important;
+}
+
+select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  padding: 8px 12px;
+}
+
+/* Custom Checkbox */
+.checkpoint-checkbox {
+  appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.375rem;
+  border: 2px solid #cbd5e1;
+  background-color: #ffffff;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: all 0.15s ease;
+}
+
+.checkpoint-checkbox:checked {
+  background-color: #15803d;
+  border-color: #15803d;
+}
+
+.checkpoint-checkbox:checked::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  transform: scale(1);
+  background-color: #ffffff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+/* Diagnostic Laboratory Viewport (Clean, precision-engineered) */
+.scanner-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #0a1410;
+  border: 1px solid #1e3a2f;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Precision Viewfinder Corner Guides (Clean, architectural brackets) */
+.scanner-hud-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.scanner-hud-tl {
+  top: 12px;
+  left: 12px;
+  border-top: 2px solid #22c55e;
+  border-left: 2px solid #22c55e;
+}
+
+.scanner-hud-tr {
+  top: 12px;
+  right: 12px;
+  border-top: 2px solid #22c55e;
+  border-right: 2px solid #22c55e;
+}
+
+.scanner-hud-bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 2px solid #22c55e;
+  border-left: 2px solid #22c55e;
+}
+
+.scanner-hud-br {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 2px solid #22c55e;
+  border-right: 2px solid #22c55e;
+}
+
+/* Center HUD Crosshair - Subtle Precision Marks */
+.scanner-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.4;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+}
+
+/* Clean Scan Sweep Bar (Subtle progress sweep, non-gimmicky) */
+.laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+  z-index: 22;
+  pointer-events: none;
+  display: none;
+}
+
+.laser-active .laser-beam {
+  display: block;
+  animation: scanSweep 2s ease-in-out infinite alternate;
+}
+
+@keyframes scanSweep {
+  0% {
+    top: 5%;
+    opacity: 0.6;
+  }
+  100% {
+    top: 95%;
+    opacity: 0.9;
+  }
+}
+
+/* Dropzone Active Border */
+.dropzone-active {
+  border-color: #15803d !important;
+  background-color: #f0fdf4 !important;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12) !important;
+}
+
+/* Radar Beacon for Weather & Alerts (Clean, subtle pulse) */
+@keyframes beaconPing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.4);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(21, 128, 61, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0);
+  }
+}
+
+.beacon-ping {
+  animation: beaconPing 2.5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Cultivation Vertical Timeline */
+.timeline-container {
+  position: relative;
+  padding-left: 3.25rem;
+}
+
+@media (max-width: 640px) {
+  .timeline-container {
+    padding-left: 2.5rem;
+  }
+}
+
+.timeline-line {
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  bottom: 24px;
+  width: 3px;
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+@media (max-width: 640px) {
+  .timeline-line {
+    left: 16px;
+  }
+}
+
+.timeline-node {
+  position: absolute;
+  left: -3.25rem;
+  top: 1.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  background: #ffffff;
+  border: 2px solid #15803d;
+  color: #15803d;
+  box-shadow: var(--shadow-card);
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  .timeline-node {
+    left: -2.5rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.8125rem;
+  }
+}
+
+.timeline-node:hover {
+  transform: scale(1.1);
+  background: #15803d;
+  color: #ffffff;
+}
+
+/* Clean Professional Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Bengali Typography fine-tuning */
+.font-bengali {
+  font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+  line-height: 1.65;
+}
+
+/* Modal and Fade-in Animation */
+.animate-fade-in {
+  animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Drawer Slide-Up Animation */
+.animate-slide-up {
+  animation: slideUpSheet 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpSheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Compact Google reCAPTCHA Badge */
+.grecaptcha-badge {
+  transform: scale(0.68) !important;
+  transform-origin: bottom right !important;
+  bottom: 72px !important;
+  right: 6px !important;
+  opacity: 0.8 !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+  z-index: 35 !important;
+}
+
+.grecaptcha-badge:hover {
+  opacity: 1 !important;
+  transform: scale(0.78) !important;
+}
+
+@media (min-width: 768px) {
+  .grecaptcha-badge {
+    bottom: 20px !important;
+    transform: scale(0.8) !important;
+  }
+}
+
+/* Shadow utilities */
+.shadow-xs {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+.shadow-2xs {
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.02);
+}
+
+/* Line clamp support */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Official Agronomic Badge Styles */
+.badge-dae {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background-color: #f0fdf4;
+  color: #14532d;
+  border: 1px solid #bbf7d0;
+}
+
+.badge-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+/* ====================================================================
+   Core Brand & Unified Navbar Utility Classes (Fail-Safe CSS)
+   Guarantees 100% Solid Colors across All Pages & Tailwind CDN States
+   ==================================================================== */
+.bg-forest-950 { background-color: #06261c !important; }
+.bg-forest-900 { background-color: #0b3b2c !important; }
+.bg-forest-800 { background-color: #14532d !important; }
+.bg-forest-700 { background-color: #15803d !important; }
+.text-forest-950 { color: #06261c !important; }
+.text-forest-900 { color: #0b3b2c !important; }
+.text-forest-800 { color: #14532d !important; }
+.text-forest-700 { color: #15803d !important; }
+.border-forest-900 { border-color: #0b3b2c !important; }
+.border-forest-800 { border-color: #14532d !important; }
+.border-t-forest-800 { border-top-color: #14532d !important; }
+.border-l-forest-800 { border-left-color: #14532d !important; }
+
+.hover\:bg-forest-800:hover { background-color: #14532d !important; }
+.hover\:bg-forest-900:hover { background-color: #0b3b2c !important; }
+.hover\:text-forest-900:hover { color: #0b3b2c !important; }
+.hover\:text-forest-800:hover { color: #14532d !important; }
+
+.bg-agro-900 { background-color: #0b3b2c !important; }
+.bg-agro-800 { background-color: #2a4c32 !important; }
+.text-agro-900 { color: #0b3b2c !important; }
+.text-agro-800 { color: #2a4c32 !important; }
+.border-agro-900 { border-color: #0b3b2c !important; }
+.border-agro-800 { border-color: #2a4c32 !important; }
+
+/* Desktop Navigation Link Active State Solid Enforcement */
+#desktop-primary-nav a.nav-active,
+#desktop-primary-nav a.bg-forest-900 {
+  background-color: #0b3b2c !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+}
+
+#auth-login-btn {
+  background-color: #0b3b2c !important;
+  color: #ffffff !important;
+}
+
+#auth-login-btn:hover {
+  background-color: #14532d !important;
+}
