@@ -1,8 +1,0 @@
-Dataset(not Final)/
-Dataset/
-.venv/
-__pycache__/
-*.zip
-*.keras
-*.h5
-Smart_Agro_BD_Project_Proposal-v2.pptx
